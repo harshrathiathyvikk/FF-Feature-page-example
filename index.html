@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Booking Management | FleetFlow</title>
+    <meta
+      name="description"
+      content="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus."
+    />
+    <style>
+      :root{
+        --bg:#f8fafc;
+        --page-max:1100px;
+        --dark:#1f2937; /* header bg */
+        --muted:#6b7280;
+        --card:#ffffff;
+        --accent:#F7C000; /* FleetFlow yellow */
+        --accent-dark:#e0a700;
+        --primary:#0f1724;
+        --soft:#eef2f7;
+        --radius:14px;
+        --shadow: 0 8px 20px rgba(15,23,36,0.06);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      }
+      html,body{height:100%;margin:0;background:var(--bg);color:var(--primary);-webkit-font-smoothing:antialiased}
+      .container{max-width:var(--page-max);margin:0 auto;padding:28px;}
+      header{background:#fff;color:var(--primary);border-bottom:1px solid #eef2f6}
+      .header-inner{max-width:var(--page-max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+      .brand{display:flex;align-items:center;gap:12px}
+      .brand img{height:48px;display:block}
+      .brand .title{font-weight:700;font-size:18px}
+      .brand .subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+      nav a{color:var(--primary);text-decoration:none;margin-left:18px;font-size:14px}
+      nav a:hover{color:var(--accent)}
+      .btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;cursor:pointer}
+      .btn-primary{background:var(--accent);color:#111;border:0;box-shadow:0 6px 18px rgba(247,192,0,0.12);transition:transform .12s ease, box-shadow .12s ease}
+      .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,23,36,0.12)}
+      .btn-ghost{background:white;color:var(--dark);border:1px solid #e6e7eb}
+      /* HERO */
+      .hero{display:grid;grid-template-columns:1fr 460px;gap:32px;align-items:center;padding:42px 24px;background:transparent}
+      .hero h1{font-size:34px;margin:0 0 10px;line-height:1.05}
+      .lead{color:var(--muted);font-size:15px;margin-bottom:18px}
+      .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+      .feature-card{background:var(--card);padding:12px;border-radius:10px;display:flex;gap:10px;align-items:flex-start;box-shadow:var(--shadow)}
+      .feature-card .icon{width:36px;height:36px;border-radius:8px;background:#fff7de;color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+      .hero-right{background:linear-gradient(180deg,#ffffff,#fbfdff);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+      .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+      .stat{background:#fbfdff;border-radius:10px;padding:14px;text-align:center;border:1px solid #f1f5f9}
+      .stat .num{font-size:18px;font-weight:700;color:var(--dark)}
+      .stat .label{font-size:12px;color:var(--muted);margin-top:6px}
+      /* BENEFITS */
+      .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+      .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .metrics .big{font-size:22px;color:var(--accent);font-weight:800}
+      /* HOW IT WORKS */
+      .how{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px;align-items:start}
+      .steps ol{padding-left:0;margin:0}
+      .step{display:flex;gap:12px;margin-bottom:16px}
+      .step .num{width:44px;height:44px;border-radius:10px;background:#f0f9ff;color:#0369a1;font-weight:800;display:flex;align-items:center;justify-content:center}
+      .aside{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+      /* features details */
+      .details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+      .detail{border:1px solid #eef2f6;padding:12px;border-radius:10px}
+      /* why choose */
+      .why{background:linear-gradient(90deg,#ffffff 0%, #f0f9fb 100%);padding:20px;border-radius:14px;margin-top:18px}
+      .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+      .why-card{background:white;padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+      /* related */
+      .related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+      .related .rel{background:white;padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+      /* CTA strip */
+      .cta-strip{background:var(--dark);color:white;padding:22px;border-radius:12px;margin-top:20px;text-align:center}
+      .cta-strip .small{color:#cbd5e1}
+      footer{background:white;padding:20px;margin-top:26px;border-top:1px solid #eef2f6}
+      /* responsive */
+      @media (max-width:980px){
+        .hero{grid-template-columns:1fr; padding:28px 12px}
+        .hero-right{order:2}
+        .how{grid-template-columns:1fr}
+        .grid-3{grid-template-columns:1fr}
+        .details-grid{grid-template-columns:1fr}
+        .related{grid-template-columns:1fr}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <!-- Put logo.png in same folder as this HTML or update path -->
+          <img src="logo.png" alt="FleetFlow logo" />
+        </div>
+
+        <nav aria-label="Main navigation">
+          <a href="/features" title="Features">Features</a>
+          <a href="/pricing" title="Pricing">Pricing</a>
+          <a href="/docs" title="Docs">Docs</a>
+          <a
+            class="btn btn-primary"
+            href="/demo"
+            style="background:var(--accent);color:#111;border-radius:8px;padding:9px 14px;font-weight:700"
+          >
+            Get Demo
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">
+            Taxi Booking Management Software for Modern Fleet Operations
+          </h1>
+          <p class="lead">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus
+            lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod
+            malesuada.
+          </p>
+
+          <div class="features-grid" role="list">
+            <div class="feature-card" role="listitem">
+              <div class="icon">✓</div>
+              <div>
+                <div style="font-weight:700">Multi-channel capture</div>
+                <div style="font-size:13px;color:var(--muted)">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+              </div>
+            </div>
+            <div class="feature-card" role="listitem">
+              <div class="icon">✓</div>
+              <div>
+                <div style="font-weight:700">Duplicate & fraud checks</div>
+                <div style="font-size:13px;color:var(--muted)">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+              </div>
+            </div>
+            <div class="feature-card" role="listitem">
+              <div class="icon">✓</div>
+              <div>
+                <div style="font-weight:700">Manual dispatch ready</div>
+                <div style="font-size:13px;color:var(--muted)">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+              </div>
+            </div>
+            <div class="feature-card" role="listitem">
+              <div class="icon">✓</div>
+              <div>
+                <div style="font-weight:700">Payments & invoices</div>
+                <div style="font-size:13px;color:var(--muted)">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;">
+            <a
+              class="btn btn-primary"
+              href="/demo"
+              style="background:var(--accent);color:#111;border-radius:10px;padding:12px 18px;margin-right:10px"
+            >
+              Book a Free Demo
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="/pricing"
+              style="border-radius:10px;padding:11px 16px"
+            >
+              Request Pricing
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-right" aria-label="Snapshot">
+          <div
+            style="height:220px;border-radius:10px;background:#f4f7fb;background-image:url('https://dummyimage.com/800x400/ddd/aaa');background-size:cover;background-position:center"
+          ></div>
+
+          <div class="stat-grid" style="margin-top:12px">
+            <div class="stat">
+              <div class="num">1,240</div>
+              <div class="label">Bookings/day</div>
+            </div>
+            <div class="stat">
+              <div class="num">95%</div>
+              <div class="label">Avg. Confirmation</div>
+            </div>
+            <div class="stat">
+              <div class="num">28%</div>
+              <div class="label">No-shows reduced</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- BENEFITS -->
+      <section class="card" style="margin-top:18px">
+        <h2 style="margin:0;font-size:20px">Key Benefits</h2>
+        <p style="color:var(--muted);margin-top:8px">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+
+        <div class="grid-3 metrics" style="margin-top:14px">
+          <div class="card" style="text-align:center">
+            <div class="big">28%</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px">
+              Average reduction in booking errors
+            </div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="big">40%</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px">
+              Faster booking processing
+            </div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="big">4.8/5</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px">
+              Avg. customer satisfaction
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how" aria-labelledby="how-title">
+        <div class="steps">
+          <h3 id="how-title" style="margin:0 0 8px;font-size:18px">
+            How Booking Management Works
+          </h3>
+          <ol style="list-style:none;padding:0;margin:0">
+            <li class="step">
+              <div class="num">1</div>
+              <div>
+                <div style="font-weight:700">Booking captured</div>
+                <div style="font-size:13px;color:var(--muted)">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">2</div>
+              <div>
+                <div style="font-weight:700">Validated & queued</div>
+                <div style="font-size:13px;color:var(--muted)">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">3</div>
+              <div>
+                <div style="font-weight:700">Assigned to dispatcher</div>
+                <div style="font-size:13px;color:var(--muted)">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="aside">
+          <h4 style="margin:0 0 8px;font-size:15px">Quick Specs</h4>
+          <ul
+            style="margin:0;padding-left:16px;color:var(--muted);font-size:13px"
+          >
+            <li>Lorem ipsum dolor sit amet</li>
+            <li>Consectetur adipiscing elit</li>
+            <li>Sed do eiusmod tempor</li>
+            <li>Incididunt ut labore et dolore</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- FEATURE DETAILS -->
+      <section class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 8px;font-size:18px">Feature Details</h3>
+        <div class="details-grid">
+          <div class="detail">
+            <strong>Multi-channel booking</strong>
+            <p style="margin:8px 0 0;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+              nec odio.
+            </p>
+          </div>
+          <div class="detail">
+            <strong>Passenger profiles & history</strong>
+            <p style="margin:8px 0 0;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
+              libero.
+            </p>
+          </div>
+          <div class="detail">
+            <strong>Fare estimates & surge handling</strong>
+            <p style="margin:8px 0 0;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+          <div class="detail">
+            <strong>Payment reconciliation</strong>
+            <p style="margin:8px 0 0;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE FLEETFLOW -->
+      <section class="why" aria-labelledby="why-title">
+        <h3 id="why-title" style="margin:0;font-size:20px">
+          Why Choose FleetFlow for Booking Management
+        </h3>
+        <p style="color:var(--muted);margin-top:8px">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum
+          ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia.
+        </p>
+
+        <div class="why-grid" style="margin-top:10px">
+          <div class="why-card">
+            <strong>Purpose-Built for Taxi Fleets</strong>
+            <p style="margin-top:8px;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+          <div class="why-card">
+            <strong>Manual Dispatch Control</strong>
+            <p style="margin-top:8px;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+          <div class="why-card">
+            <strong>Scales With Your Fleet</strong>
+            <p style="margin-top:8px;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+        </div>
+
+        <div
+          style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px"
+        >
+          <div class="why-card">
+            <strong>White-Label & Customizable</strong>
+            <p style="margin-top:8px;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+          <div class="why-card">
+            <strong>Secure & Compliant</strong>
+            <p style="margin-top:8px;color:var(--muted);font-size:13px">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELATED FEATURES -->
+      <section class="related" aria-label="Related features">
+        <div class="rel">
+          <strong>Related: Manual Dispatch</strong>
+          <p style="color:var(--muted);margin-top:6px;font-size:13px">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <a
+            href="/features/manual-dispatch"
+            style="display:inline-block;margin-top:8px;color:var(--accent);font-weight:600;text-decoration:none"
+          >
+            Explore →
+          </a>
+        </div>
+        <div class="rel">
+          <strong>Related: Driver App</strong>
+          <p style="color:var(--muted);margin-top:6px;font-size:13px">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <a
+            href="/features/driver-app"
+            style="display:inline-block;margin-top:8px;color:var(--accent);font-weight:600;text-decoration:none"
+          >
+            Explore →
+          </a>
+        </div>
+        <div class="rel">
+          <strong>Related: Reports & Analytics</strong>
+          <p style="color:var(--muted);margin-top:6px;font-size:13px">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <a
+            href="/features/reports-analytics"
+            style="display:inline-block;margin-top:8px;color:var(--accent);font-weight:600;text-decoration:none"
+          >
+            Explore →
+          </a>
+        </div>
+      </section>
+
+      <!-- CTA strip -->
+      <section class="cta-strip">
+        <h3 style="margin:0;font-size:20px">
+          Ready to simplify your bookings?
+        </h3>
+        <p class="small" style="margin-top:8px;color:#cbd5e1">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+        <div style="margin-top:14px">
+          <a
+            href="/demo"
+            class="btn"
+            style="background:white;color:var(--dark);padding:10px 16px;border-radius:8px;font-weight:700;margin-right:10px"
+          >
+            Book a Demo
+          </a>
+          <a
+            href="/pricing"
+            class="btn"
+            style="background:transparent;border:1px solid rgba(255,255,255,0.18);color:white;padding:10px 16px;border-radius:8px"
+          >
+            Request Pricing
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div
+        class="container"
+        style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"
+      >
+        <div>
+          <div style="font-weight:700">FleetFlow</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:6px">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </div>
+        </div>
+        <div style="color:var(--muted);font-size:13px">
+          ©
+          <span id="year"></span>
+          Hyvikk Solutions
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent=new Date().getFullYear();
+    </script>
+  </body>
+</html>
